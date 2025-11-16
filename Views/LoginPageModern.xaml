@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+================================================================
+IG Solutions - Inventario y Facturación Mobile
+================================================================
+Desarrollador: Iván M. Garcia
+Cargo: Software Engineer
+Empresa: IG Solutions
+GitHub: https://github.com/labarta
+================================================================
+Descripción: Página de inicio de sesión moderna y elegante
+Fecha: 2025
+================================================================
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:InventarioFacturacion.Mobile.ViewModels"
+             x:Class="InventarioFacturacion.Mobile.Views.LoginPageModern"
+             x:DataType="viewmodels:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*" Padding="0">
+            
+            <!-- Header con gradiente -->
+            <BoxView Grid.Row="0" HeightRequest="200">
+                <BoxView.Background>
+                    <StaticResource Key="PrimaryGradient" />
+                </BoxView.Background>
+            </BoxView>
+
+            <!-- Contenido principal -->
+            <VerticalStackLayout Grid.Row="0" Grid.RowSpan="2" 
+                                Padding="24" 
+                                Spacing="0" 
+                                VerticalOptions="Center" 
+                                MaximumWidthRequest="450"
+                                HorizontalOptions="Center">
+                
+                <!-- Card de Login -->
+                <Frame Style="{StaticResource ModernCard}" Padding="32,40">
+                    <VerticalStackLayout Spacing="24">
+                        
+                        <!-- Logo IG Solutions -->
+                        <Image Source="ig_logo.svg"
+                               HeightRequest="120"
+                               WidthRequest="200"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,24"/>
+
+                        <!-- Título -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Bienvenido de nuevo"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimaryColor}"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Inicia sesión para continuar"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextSecondaryColor}"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                        <!-- Campo Usuario -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Usuario"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimaryColor}"/>
+                            <Border Style="{StaticResource EntryBorder}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Label Text="👤"
+                                           FontSize="20"
+                                           VerticalOptions="Center"/>
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding Username}"
+                                           Placeholder="Ingrese su usuario"
+                                           Style="{StaticResource ModernEntry}"
+                                           Margin="0"/>
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Campo Contraseña -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Contraseña"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimaryColor}"/>
+                            <Border Style="{StaticResource EntryBorder}">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Label Text="🔒"
+                                           FontSize="20"
+                                           VerticalOptions="Center"/>
+                                    <Entry Grid.Column="1"
+                                           Text="{Binding Password}"
+                                           Placeholder="Ingrese su contraseña"
+                                           IsPassword="True"
+                                           Style="{StaticResource ModernEntry}"
+                                           Margin="0"/>
+                                    <Label Grid.Column="2"
+                                           Text="👁️"
+                                           FontSize="18"
+                                           VerticalOptions="Center"
+                                           TextColor="{StaticResource TextTertiaryColor}">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Recordarme y Olvidé contraseña -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                <CheckBox IsChecked="{Binding RememberMe}"
+                                          Color="{StaticResource PrimaryColor}"/>
+                                <Label Text="Recordarme"
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextSecondaryColor}"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            
+                            <Button Grid.Column="1"
+                                    Text="¿Olvidaste tu contraseña?"
+                                    FontSize="12"
+                                    TextColor="{StaticResource PrimaryColor}"
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding ForgotPasswordCommand}"
+                                    VerticalOptions="Center"/>
+                        </Grid>
+
+                        <!-- Botón de Login -->
+                        <Button Text="INICIAR SESIÓN"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding LoginCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsBusy}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="Text" Value="INICIANDO SESIÓN..."/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <!-- Divisor -->
+                        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="16" Margin="0,8">
+                            <BoxView Grid.Column="0" 
+                                     HeightRequest="1" 
+                                     BackgroundColor="{StaticResource BorderColor}"
+                                     VerticalOptions="Center"/>
+                            <Label Grid.Column="1" 
+                                   Text="O continúa con"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextTertiaryColor}"/>
+                            <BoxView Grid.Column="2" 
+                                     HeightRequest="1" 
+                                     BackgroundColor="{StaticResource BorderColor}"
+                                     VerticalOptions="Center"/>
+                        </Grid>
+
+                        <!-- Botones Sociales -->
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                            <Button Grid.Column="0"
+                                    Text="f"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    TextColor="#1877F2"
+                                    Style="{StaticResource SocialButton}"/>
+                            <Button Grid.Column="1"
+                                    Text="G"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    TextColor="#DB4437"
+                                    Style="{StaticResource SocialButton}"/>
+                            <Button Grid.Column="2"
+                                    Text="in"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    TextColor="#0A66C2"
+                                    Style="{StaticResource SocialButton}"/>
+                        </Grid>
+
+                        <!-- Registro -->
+                        <HorizontalStackLayout Spacing="4" HorizontalOptions="Center" Margin="0,16,0,0">
+                            <Label Text="¿No tienes una cuenta?"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextSecondaryColor}"/>
+                            <Label Text="Regístrate"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource PrimaryColor}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Footer -->
+                <Label Text="© 2025 IG Solutions. Todos los derechos reservados."
+                       FontSize="12"
+                       TextColor="{StaticResource TextTertiaryColor}"
+                       HorizontalOptions="Center"
+                       Margin="0,24,0,0"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

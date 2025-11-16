@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0000FF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8B00FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF00FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF00FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C42;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- I Letter -->
+  <path d="M 71 43 L 290 43 L 290 100 L 220 100 L 220 476 L 290 476 L 290 533 L 71 533 L 71 476 L 141 476 L 141 100 L 71 100 Z" fill="url(#grad1)"/>
+  
+  <!-- G Letter -->
+  <path d="M 330 288 C 330 150 420 43 580 43 C 680 43 760 90 810 160 L 810 160 L 750 210 C 720 160 660 130 580 130 C 470 130 410 200 410 288 C 410 376 470 446 580 446 C 640 446 690 420 720 380 L 720 330 L 620 330 L 620 250 L 810 250 L 810 420 C 750 500 670 533 580 533 C 420 533 330 426 330 288 Z" fill="url(#grad1)"/>
+  
+  <!-- Connection lines -->
+  <circle cx="965" cy="83" r="30" fill="url(#grad2)"/>
+  <circle cx="865" cy="163" r="30" fill="url(#grad2)"/>
+  <circle cx="765" cy="233" r="30" fill="url(#grad2)"/>
+  
+  <path d="M 810 160 L 935 83" stroke="url(#grad2)" stroke-width="40" fill="none"/>
+  <path d="M 810 200 L 835 163" stroke="url(#grad2)" stroke-width="40" fill="none"/>
+  <path d="M 810 240 L 735 233" stroke="url(#grad2)" stroke-width="40" fill="none"/>
+</svg>

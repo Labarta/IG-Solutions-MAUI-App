@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+================================================================
+IG Solutions - Inventario y Facturación Mobile
+================================================================
+Desarrollador: Iván M. Garcia
+Cargo: Software Engineer
+Empresa: IG Solutions
+GitHub: https://github.com/labarta
+================================================================
+Descripción: Página de inicio de sesión moderna
+Fecha: 2025
+==============================================================
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:InventarioFacturacion.Mobile.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="InventarioFacturacion.Mobile.Views.LoginPage"
+             x:DataType="viewmodels:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <!-- Fondo con degradado -->
+    <Grid>
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#0A1128" Offset="0.0"/>
+                    <GradientStop Color="#1B2845" Offset="0.5"/>
+                    <GradientStop Color="#2E4057" Offset="1.0"/>
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="0" VerticalOptions="Center" MaximumWidthRequest="500">
+                
+                <!-- Logo/Header -->
+                <VerticalStackLayout Spacing="8" Margin="0,0,0,48">
+                    <Label Text="📦" 
+                           FontSize="64" 
+                           HorizontalOptions="Center"/>
+                    <Label Text="Inventario y Facturación" 
+                           Style="{StaticResource TitleLabel}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Inicia sesión para continuar" 
+                           Style="{StaticResource SubtitleLabel}"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Botón Cerrar (opcional) -->
+                <Button Text="✕"
+                        FontSize="24"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        Margin="0,0,0,20"/>
+
+                <!-- Logo con fondo blanco redondeado -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        HeightRequest="100"
+                        WidthRequest="100"
+                        HorizontalOptions="Center"
+                        Margin="0,0,0,20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20"/>
+                    </Border.StrokeShape>
+                    <Image Source="dotnet_bot.png"
+                           HeightRequest="70"
+                           WidthRequest="70"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <!-- Título de Bienvenida -->
+                <Label Text="Inventario y Facturación"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,30"/>
+
+                <!-- Subtítulo -->
+                <Label Text="Usuario"
+                       FontSize="13"
+                       TextColor="White"
+                       Opacity="0.7"
+                       HorizontalOptions="Start"
+                       Margin="0,0,0,8"/>
+
+                <!-- Campo Email/Phone -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="15,12"
+                        Margin="0,0,0,15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label Text="📧"
+                               FontSize="20"
+                               VerticalOptions="Center"
+                               Margin="0,0,10,0"/>
+                        <Entry Grid.Column="1"
+                               Text="{Binding Username}"
+                               Placeholder="Ingrese su usuario"
+                               PlaceholderColor="#999999"
+                               TextColor="#000000"
+                               FontSize="14"
+                               BackgroundColor="Transparent"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Campo Password -->
+                <Border StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="15,12"
+                        Margin="0,0,0,15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Label Text="🔒"
+                               FontSize="20"
+                               VerticalOptions="Center"
+                               Margin="0,0,10,0"/>
+                        <Entry Grid.Column="1"
+                               Text="{Binding Password}"
+                               Placeholder="Ingrese su contraseña"
+                               PlaceholderColor="#999999"
+                               TextColor="#000000"
+                               FontSize="14"
+                               IsPassword="True"
+                               BackgroundColor="Transparent"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="👁️"
+                               FontSize="18"
+                               VerticalOptions="Center"
+                               Margin="10,0,0,0">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                </Border>
+
+                <!-- Recordarme y Forgot Password -->
+                <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,25">
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding RememberMe}"
+                                  Color="#4A90E2"/>
+                        <Label Text="Recordarme"
+                               FontSize="13"
+                               TextColor="White"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Label Grid.Column="2"
+                           Text="¿Olvidaste tu contraseña?"
+                           FontSize="13"
+                           TextColor="#4A90E2"
+                           TextDecorations="Underline"
+                           VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <!-- Botón SIGN IN -->
+                <Button Text="INICIAR SESIÓN"
+                        Command="{Binding LoginCommand}"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HeightRequest="55"
+                        CornerRadius="12"
+                        Margin="0,0,0,20">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#4A90E2" Offset="0.0"/>
+                            <GradientStop Color="#357ABD" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <Button.Shadow>
+                        <Shadow Brush="#4A90E2"
+                                Offset="0,4"
+                                Radius="10"
+                                Opacity="0.4"/>
+                    </Button.Shadow>
+                </Button>
+
+                <!-- Separador OR -->
+                <Grid ColumnDefinitions="*,Auto,*" Margin="0,0,0,20">
+                    <BoxView Grid.Column="0"
+                             HeightRequest="1"
+                             BackgroundColor="White"
+                             Opacity="0.3"
+                             VerticalOptions="Center"/>
+                    <Label Grid.Column="1"
+                           Text="OR"
+                           FontSize="13"
+                           TextColor="White"
+                           Opacity="0.7"
+                           Margin="15,0"/>
+                    <BoxView Grid.Column="2"
+                             HeightRequest="1"
+                             BackgroundColor="White"
+                             Opacity="0.3"
+                             VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- Botones de Social Login -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15" Margin="0,0,0,30">
+                    <!-- Facebook -->
+                    <Border Grid.Column="0"
+                            StrokeThickness="0"
+                            BackgroundColor="#1877F2"
+                            HeightRequest="55"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Label Text="f"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- Google -->
+                    <Border Grid.Column="1"
+                            StrokeThickness="0"
+                            BackgroundColor="White"
+                            HeightRequest="55"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Label Text="G"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#4285F4"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- Apple -->
+                    <Border Grid.Column="2"
+                            StrokeThickness="0"
+                            BackgroundColor="#000000"
+                            HeightRequest="55"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Label Text=""
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                </Grid>
+
+                <!-- Sign Up Link -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                    <Label Text="¿No tienes una cuenta?"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.7"/>
+                    <Label Text="Regístrate"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#4A90E2"
+                           TextDecorations="Underline">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+                <!-- Indicador de carga -->
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                  IsVisible="{Binding IsBusy}"
+                                  Color="White"
+                                  HeightRequest="40"
+                                  WidthRequest="40"
+                                  Margin="0,30,0,0"
+                                  HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

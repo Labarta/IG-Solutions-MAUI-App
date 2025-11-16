@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+================================================================
+IG Solutions - Inventario y Facturación Mobile
+================================================================
+Desarrollador: Iván M. Garcia
+Cargo: Software Engineer
+Empresa: IG Solutions
+GitHub: https://github.com/labarta
+================================================================
+Descripción: Configuración de navegación Shell
+Fecha: 2025
+================================================================
+-->
+<Shell
+    x:Class="InventarioFacturacion.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:InventarioFacturacion.Mobile.Views"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="#050816">
+    
+    <Shell.Resources>
+        <Style TargetType="Label" x:Key="FlyoutItemLabelStyle">
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+    </Shell.Resources>
+    
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="50" Padding="16,0">
+                <Label Text="{Binding Title}"
+                       TextColor="White"
+                       FontSize="16"
+                       VerticalOptions="Center"/>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <Shell.FlyoutHeader>
+        <Grid Padding="20"
+              HeightRequest="170">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1D1B4C" Offset="0.0"/>
+                    <GradientStop Color="#4C1D95" Offset="0.5"/>
+                    <GradientStop Color="#6366F1" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+            <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                <Label Text="Inventario y Facturación"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+                <Label Text="Sistema de Gestión"
+                       FontSize="14"
+                       TextColor="#E5E7EB"/>
+                <Label Text="Powered by IG Solutions"
+                       FontSize="12"
+                       TextColor="#C4B5FD"
+                       Opacity="0.9"
+                       Margin="0,8,0,0"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Login Moderno (Sin menú) -->
+    <ShellContent Route="login"
+                  Shell.FlyoutBehavior="Disabled"
+                  ContentTemplate="{DataTemplate views:LoginPageModern}"/>
+    
+    <!-- Test Page (Temporal para depuración) -->
+    <ShellContent Route="test"
+                  Shell.FlyoutBehavior="Disabled"
+                  ContentTemplate="{DataTemplate views:TestPage}"/>
+
+    <!-- Dashboard -->
+    <FlyoutItem Title="Dashboard" 
+                Icon="home.png"
+                Route="main">
+        <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}"/>
+    </FlyoutItem>
+
+    <!-- Productos -->
+    <FlyoutItem Title="Productos" 
+                Icon="box.png"
+                Route="productos">
+        <ShellContent ContentTemplate="{DataTemplate views:ProductosPage}"/>
+    </FlyoutItem>
+
+    <!-- Clientes -->
+    <FlyoutItem Title="Clientes" 
+                Icon="people.png"
+                Route="clientes">
+        <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}"/>
+    </FlyoutItem>
+
+    <!-- Facturas -->
+    <FlyoutItem Title="Facturas" 
+                Icon="document.png"
+                Route="facturas">
+        <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}"/>
+    </FlyoutItem>
+
+    <!-- Inventario -->
+    <FlyoutItem Title="Inventario" 
+                Icon="chart.png"
+                Route="inventario">
+        <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}"/>
+    </FlyoutItem>
+
+    <Shell.FlyoutFooter>
+        <Grid Padding="16"
+              HeightRequest="80">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#020617" Offset="0.0"/>
+                    <GradientStop Color="#111827" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center" HorizontalOptions="Center">
+                <Label Text="Versión 1.0.0"
+                       FontSize="12"
+                       TextColor="#9CA3AF"
+                       HorizontalOptions="Center"/>
+                <Label Text="Powered by IG Solutions"
+                       FontSize="12"
+                       TextColor="#E5E7EB"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>

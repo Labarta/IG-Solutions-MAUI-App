@@ -1,0 +1,1 @@
+C:\Users\elalf\CascadeProjects\InventarioFacturacion\MAUI\InventarioFacturacion.Mobile.csproj;x64
